@@ -1258,6 +1258,46 @@ body::after {
     border: 1px solid rgba(167, 139, 250, 0.4);
     background: rgba(167, 139, 250, 0.08);
 }
+.project-status.pending {
+    color: #f0a050;
+    border: 1px solid rgba(240, 160, 80, 0.4);
+    background: rgba(240, 160, 80, 0.08);
+}
+.project-status.cancelled {
+    color: #ff5566;
+    border: 1px solid rgba(255, 85, 102, 0.4);
+    background: rgba(255, 85, 102, 0.08);
+}
+.project-status.planned {
+    color: #5aa9ff;
+    border: 1px solid rgba(90, 169, 255, 0.4);
+    background: rgba(90, 169, 255, 0.08);
+}
+.project-status.on-hold {
+    color: #e07a3f;
+    border: 1px solid rgba(224, 122, 63, 0.4);
+    background: rgba(224, 122, 63, 0.08);
+}
+.project-status.prototype {
+    color: #3ddcc9;
+    border: 1px solid rgba(61, 220, 201, 0.4);
+    background: rgba(61, 220, 201, 0.08);
+}
+.project-status.archived {
+    color: #8a96a3;
+    border: 1px solid rgba(138, 150, 163, 0.4);
+    background: rgba(138, 150, 163, 0.08);
+}
+.project-status.maintenance {
+    color: #a6e35a;
+    border: 1px solid rgba(166, 227, 90, 0.4);
+    background: rgba(166, 227, 90, 0.08);
+}
+.project-status.discontinued {
+    color: #c47a88;
+    border: 1px solid rgba(196, 122, 136, 0.4);
+    background: rgba(196, 122, 136, 0.08);
+}
 
 .project-card .btn {
     align-self: flex-start;

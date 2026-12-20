@@ -38,41 +38,18 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ============================================================
-    // Boot Sequence
+    // Boot Sequence (disabled)
     // ============================================================
     function initBootSequence() {
-        if (prefersReducedMotion) {
-            finishBoot();
-            return;
-        }
-
-        let progress = 0;
-        const totalDuration = 2200; // ~2.2 seconds
-        const interval = 40;
-        const steps = totalDuration / interval;
-        const increment = 100 / steps;
-
-        const progressInterval = setInterval(() => {
-            progress += increment;
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(progressInterval);
-                bootProgressBar.style.width = '100%';
-                setTimeout(finishBoot, 300);
-            }
-            bootProgressBar.style.width = progress + '%';
-        }, interval);
-
-        // Show boot lines with proper timing
-        const bootLines = document.querySelectorAll('.boot-line');
-        bootLines.forEach((line, i) => {
-            line.style.animationDelay = (0.2 + i * 0.5) + 's';
-        });
+        finishBoot();
     }
 
     function finishBoot() {
+        if (bootComplete) return;
         bootComplete = true;
-        bootOverlay.classList.add('hidden');
+        if (bootOverlay) {
+            bootOverlay.classList.add('hidden');
+        }
         document.body.style.overflow = '';
         // Initialize everything after boot
         initTypingAnimation();
@@ -81,13 +58,12 @@
         initCustomCursor();
     }
 
-    bootSkip.addEventListener('click', () => {
-        bootProgressBar.style.width = '100%';
-        setTimeout(finishBoot, 150);
-    });
-
-    // Prevent scroll during boot
-    document.body.style.overflow = 'hidden';
+    if (bootSkip) {
+        bootSkip.addEventListener('click', () => {
+            if (bootProgressBar) bootProgressBar.style.width = '100%';
+            finishBoot();
+        });
+    }
 
     // ============================================================
     // Typing Animation
